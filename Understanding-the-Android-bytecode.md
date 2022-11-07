@@ -1,6 +1,6 @@
 ## Understanding the Android bytecode
 
-https://mariokmk.github.io/programming/2015/03/06/learning-android-bytecode.html
+Article's url: https://mariokmk.github.io/programming/2015/03/06/learning-android-bytecode.html
 
 Posted in [programming](https://mariokmk.github.io/categories/#programming)  and tagged [Android ](https://mariokmk.github.io/tags/#Android), [DEX ](https://mariokmk.github.io/tags/#DEX), [ART ](https://mariokmk.github.io/tags/#ART), [Dalvik ](https://mariokmk.github.io/tags/#Dalvik), [bytecode ](https://mariokmk.github.io/tags/#bytecode)on Mar 6, 2015
 
