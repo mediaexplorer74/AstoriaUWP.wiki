@@ -34,7 +34,6 @@ Dedex is a simple command line tool. By default it lists all classes in the prov
 There are currently two ways to render the bytecode of a method, DEX and Plain DEX. They are both what I call a 1:1 renderer, meaning there is no aggregation of instructions. A single DEX instruction will be shown as a single line by both renderers.
 
 So what’s the difference between the two renderers? I will use the following method from java.util.concurrent.ArrayBlockingQueue to illustrate the output from both renderers:
-
 `
 public boolean offer(E e) {
         checkNotNull(e);
@@ -52,6 +51,7 @@ public boolean offer(E e) {
         }
     }
 `
+
 If you are unfamiliar with the DEX instructions the examples below you leave you wondering how they relate to the Java code. For now do trust they are logically equivalent. I will introduce the basics of the DEX compilation in this article but will need many other articles to cover the bulk of the compilation.
 
 ### Plain DEX
@@ -60,8 +60,7 @@ This renderer tries to present instructions as close as possible to what is defi
 Try/Catch blocks are also overlayed. In a DEX file try blocks are stored in a different data structure to not interfere with the main code path. This renderer shows the sections of bytecode that are covered by each try block.
 
 No other pointer or references are resolved. The result is a raw instruction set which is a bit difficult to read. Because of the lack of user friendliness I’ll not use it in the examples in this article. Let me just briefly explain the general format.
-
-`
+```
 .METHOD offer : boolean
 	.PARAM java.lang.Object
 .MODIFIERS public
@@ -92,7 +91,7 @@ No other pointer or references are resolved. The result is a raw instruction set
 	     1190344  move-exception v1
 	     1190346  invoke-virtual {v0}, meth@14549
 	     1190352  throw v1
-`
+```
 
 All metadata is shown before .CODE, including the method’s name, return type, parameters, annotations and number of registers used in this method. The Enhanced DEX renderer condenses all this information in a Java like format.
 
@@ -106,7 +105,6 @@ Another big difference is how registers are displayed. If you notice in the head
 The method signature is presented in a Java-like format, including annotations. Another Java-like change is for indexing instructions like aput v0, v1, v2 which are displayed as v1[v2] = v0.
 
 The outcome is dramatically more readable although it is still DEX. Here is the same method, now using the Enhanced DEX renderer. Even if you are unfamiliar with DEX instructions you can probably follow the logic in this method now:
-
 `
 @dalvik.annotation.Signature(value=["(TE;)Z"])
 public boolean offer (java.lang.Object a0) {
