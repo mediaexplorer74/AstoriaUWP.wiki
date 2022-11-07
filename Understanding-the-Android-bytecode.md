@@ -2,7 +2,7 @@
 
 Article's url: https://mariokmk.github.io/programming/2015/03/06/learning-android-bytecode.html
 
-Posted in [programming](https://mariokmk.github.io/categories/#programming)  and tagged [Android ](https://mariokmk.github.io/tags/#Android), [DEX ](https://mariokmk.github.io/tags/#DEX), [ART ](https://mariokmk.github.io/tags/#ART), [Dalvik ](https://mariokmk.github.io/tags/#Dalvik), [bytecode ](https://mariokmk.github.io/tags/#bytecode)on Mar 6, 2015
+Posted by **mariokmk** in [programming](https://mariokmk.github.io/categories/#programming)  and tagged [Android ](https://mariokmk.github.io/tags/#Android), [DEX ](https://mariokmk.github.io/tags/#DEX), [ART ](https://mariokmk.github.io/tags/#ART), [Dalvik ](https://mariokmk.github.io/tags/#Dalvik), [bytecode ](https://mariokmk.github.io/tags/#bytecode)on Mar 6, 2015
 
 About some 4 years ago I had an idea for a project which required a deep understanding of the binary format of Android applications. At the time there were not too many tools for this purpose and the ones which were available were in their infancy. Things have changed since then, today there are a number of interesting projects that help you reverse engineer APKs. I listed a few of the ones I came across at the bottom of this post.
 
