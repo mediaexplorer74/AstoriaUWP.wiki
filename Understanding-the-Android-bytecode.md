@@ -294,16 +294,15 @@ private void testIf () {
 ### Android reverse engineering tools
 
 Links to the tools introduced in this article :
+- [DexMac](https://github.com/mariokmk/DexMac) - Cocoa App
+- [DexDisassembler](https://github.com/mariokmk/dexdisassembler) - Linux GTK App
+- [Dedex](https://github.com/mariokmk/dedex) is a command line tool
 
-[DexMac](https://github.com/mariokmk/DexMac) - Cocoa App
-[DexDisassembler](https://github.com/mariokmk/dexdisassembler) - Linux GTK App
-[Dedex](https://github.com/mariokmk/dedex) is a command line tool
 These are tools I came across while working with APKs/DEX
-
-dexdump - part of the Android SDK
-[baksmali](https://code.google.com/p/smali/) - Does round-trip disassembly and assembly allowing for changes to the disassembled files
-[apktool](https://code.google.com/p/android-apktool/) - Converts entire APKs to a human readable format. Uses backsmali for classes.dex
-[Dare](http://siis.cse.psu.edu/dare/index.html) - Converts .dex to a set of .class files
-[dex2jar](https://code.google.com/p/dex2jar/) - Similar to Dare
-[Androguard](https://github.com/androguard/androguard) - Python libraries and tools to manipulate APKs
-[apk2gold](https://github.com/lxdvs/apk2gold) - If you are interested in reading Java code from APKs
+- dexdump - part of the Android SDK
+- [baksmali](https://code.google.com/p/smali/) - Does round-trip disassembly and assembly allowing for changes to the disassembled files
+- [apktool](https://code.google.com/p/android-apktool/) - Converts entire APKs to a human readable format. Uses backsmali for classes.dex
+- [Dare](http://siis.cse.psu.edu/dare/index.html) - Converts .dex to a set of .class files
+- [dex2jar](https://code.google.com/p/dex2jar/) - Similar to Dare
+- [Androguard](https://github.com/androguard/androguard) - Python libraries and tools to manipulate APKs
+- [apk2gold](https://github.com/lxdvs/apk2gold) - If you are interested in reading Java code from APKs
