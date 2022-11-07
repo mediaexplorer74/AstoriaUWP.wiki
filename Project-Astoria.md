@@ -1,21 +1,23 @@
 ## RnD
 
-Astoria for Universal Windows Platform
+I started (forked) Astoria for Universal Windows Platform when great reseacher and developer [Empyreal96](https://github.com/Empyreal96) 
+"directed" me on [AstoriaUWP](https://github.com/Ticomware/AstoriaUWP) by Ticomware.
 
 
 An APK interpreter for the Universal Windows Platform. This program attempts to interpret an Android .APK file and runs it inside a UWP wrapper.
 
 As of August 9th, 2017 this project has not been actively maintained. Forks are still encouraged!
 
-Note: This project was created as a proof-of-concept over a short amount of time. The code may not be perfect. It exists for demonstration and educational purposes. Feel free to fork this project!
+Note: This project was created as a proof-of-concept over a short amount of time. The code may not be perfect. 
+It exists for demonstration and educational purposes. Feel free to fork this project!
 
 This project uses code from the following projects:
 
-<a href="https://source.android.com/">Android Open Source Project</a>
+https://source.android.com Android Open Source Project
 
-<a href="https://github.com/tbaron/androidxmldotnet">androidxmldotnet</a>
+https://github.com/tbaron/androidxmldotnet androidxml ported to .net by TBaron
 
-<a href="https://github.com/mariokmk/dex.net">dex.net</a>
+https://github.com/mariokmk/dex.net Dex .net lib by mariokmk
 
 
 ## Design
