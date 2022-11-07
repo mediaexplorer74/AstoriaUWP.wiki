@@ -24,9 +24,11 @@ These are three front-ends for the library that handles DEX files. [Dedex](https
 
 Both DexMac and DexDisassembler use the exactly same UI design. You open an APK or DEX file and a list of packages are displayed in a tree. You can expand a package to see classes then methods of a class. One useful feature is the ability to switch between rendering languages. You can see the same Class or Method in any of the supported rendering languages. [Dex.Net](https://github.com/mariokmk/dex.net) allows for new languages to be added, I might add a few more renderers in the future. For now only Plain and Enhanced DEX are available. More about them shortly.
 
-### DexMac showing DEX DexMac showing a method using the default Enhanced DEX renderer
+![image](https://user-images.githubusercontent.com/12032735/200419689-f4ac4116-3177-4f59-bb4d-4036b9380bf2.png)
+_DexMac showing DEX DexMac showing a method using the default Enhanced DEX renderer_
 
-DexDisassembler showing Plain DEX DexDisassembler showing a method using the Plain DEX renderer
+![image](https://user-images.githubusercontent.com/12032735/200419844-69dc44de-aff1-4a17-8445-7845b854f000.png)
+_DexDisassembler showing Plain DEX DexDisassembler showing a method using the Plain DEX renderer_
 
 Dedex is a simple command line tool. By default it lists all classes in the provided DEX or APK. You can narrow down the classes with a particular name using the ‘-c’ option, e.g. ‘-c org.xmlpull.v1.*’ will process only the classes in that package or subpackages. The ‘-d’ option lets you select the level of detail you want to see for each class, possible values are ‘All’, ‘Classes’, ‘Methods’, ‘Fields’ and ‘OpCodes’. The default is ‘Classes’. You can also save the output of each class to a file instead of displaying them in stdout.
 
@@ -188,7 +190,8 @@ public class Example {
 ### Initialization
 There is a surprising amount of complexity around the initialization of classes and fields. The code above shows the majority of the cases.
 
-### DexMac showing DEX DexMac showing the Example class
+![image](https://user-images.githubusercontent.com/12032735/200419979-952eda23-98b6-4b3d-81a8-01f3544e8d91.png)
+_DexMac showing DEX DexMac showing the Example class_
 
 First, by selecting the Example class in [DexMac](https://github.com/mariokmk/DexMac) you see the static final field has the value assigned to it but neither cCount nor mValue do. What happened here? Without going into much details static final fields are initialized differently. Their values are kept in a separate table to allow for optimizations, i.e. other classes can refer directly to them.
 
