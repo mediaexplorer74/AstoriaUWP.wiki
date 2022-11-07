@@ -1,25 +1,25 @@
-## Understanding the Android bytecode
+## Understanding the Android bytecode (Article by **mariokmk**)
 
 Article's url: https://mariokmk.github.io/programming/2015/03/06/learning-android-bytecode.html
 
-Posted by **mariokmk** in [programming](https://mariokmk.github.io/categories/#programming)  and tagged [Android ](https://mariokmk.github.io/tags/#Android), [DEX ](https://mariokmk.github.io/tags/#DEX), [ART ](https://mariokmk.github.io/tags/#ART), [Dalvik ](https://mariokmk.github.io/tags/#Dalvik), [bytecode ](https://mariokmk.github.io/tags/#bytecode)on Mar 6, 2015
+Posted in [programming](https://mariokmk.github.io/categories/#programming)  and tagged [Android ](https://mariokmk.github.io/tags/#Android), [DEX ](https://mariokmk.github.io/tags/#DEX), [ART ](https://mariokmk.github.io/tags/#ART), [Dalvik ](https://mariokmk.github.io/tags/#Dalvik), [bytecode ](https://mariokmk.github.io/tags/#bytecode)on Mar 6, 2015
 
 About some 4 years ago I had an idea for a project which required a deep understanding of the binary format of Android applications. At the time there were not too many tools for this purpose and the ones which were available were in their infancy. Things have changed since then, today there are a number of interesting projects that help you reverse engineer APKs. I listed a few of the ones I came across at the bottom of this post.
 
 Back then I decided to write a set of tools to help me work with and learn the details of the DEX format. I personally use a combination of Linux and Mac for development so I created a command line and GUI tools for both platforms. Each tool had a slightly different use case I needed to address but they have both helped me quite a lot in the last few years working with Android. The code has been on GitHub for a while, I finally got around to cleaning it up enough for an initial release.
 
-### Logo
+## Logo
 
 Because of this early day work with the DEX files I ended up getting recruited to lead a project related to security a few years ago. The work was to post process Android APKs analyzing applications and enforcing rules. I realize the vast majority of developers would never need to understand what happens to their Java code once either javac or [Jack & Jill](http://tools.android.com/tech-docs/jackandjill) processes them. How many people would ever need to crack an APK open, inject code and re-package apps? Probably not too many. It turns out you can learn quite a bit about how ART & Dalvik actually execute your code and help you make better decisions. If nothing else it will satisfy your curiosity by letting you browse the bytecode of any app.
 
-### Background
+## Background
 Most of all the information you need for understanding DEX files is neatly documented under [ART and Dalvik](https://source.android.com/devices/tech/dalvik/index.html) in the AOSP site. A quick glance at that section will reveal the instructions’ format and the layout of a DEX file. Of course you could also read the ART source code but that would take a lot more energy.
 
 Reviewing the DEX format makes it clear why problems like [Building Apps with Over 65K Methods](https://developer.android.com/tools/building/multidex.html) happen. The size of each table in a DEX file has an upper limit which is pre-determined in the spec. So if your app and all the libraries it uses has a combined number of methods or fields greater than 65k you will run into problems. Although the Android docs don’t mention it is possible to run into this problem with any of the internal tables in a DEX file. I ran into this problem with an app that had too many strings defined.
 
 You don’t have to make yourself familiar with every detail of the DEX format and the instruction set to use most reverse engineering tools. There are some instances in which it is useful to know exactly which DEX instruction is being used, for those rare occasions the tools presented here have the option to display DEX instructions in their purest form.
 
-### Dedex, DexMac & DexDisassembler
+## Dedex, DexMac & DexDisassembler
 These are three front-ends for the library that handles DEX files. [Dedex](https://github.com/mariokmk/dedex) is a command line tool. [DexMac](https://github.com/mariokmk/DexMac) is a Cocoa App and [DexDisassembler](https://github.com/mariokmk/dexdisassembler) is a GTK app. All three apps use the [Dex.Net](https://github.com/mariokmk/dex.net) library to handle DEX files. If you just want to give them a try, head to the release page of each project on GitHub for the respective binary. All files are statically linked and should run without additional dependencies. The examples in this article are illustrated with [DexMac](https://github.com/mariokmk/DexMac).
 
 Both DexMac and DexDisassembler use the exactly same UI design. You open an APK or DEX file and a list of packages are displayed in a tree. You can expand a package to see classes then methods of a class. One useful feature is the ability to switch between rendering languages. You can see the same Class or Method in any of the supported rendering languages. [Dex.Net](https://github.com/mariokmk/dex.net) allows for new languages to be added, I might add a few more renderers in the future. For now only Plain and Enhanced DEX are available. More about them shortly.
@@ -58,7 +58,7 @@ public boolean offer(E e) {
 
 If you are unfamiliar with the DEX instructions the examples below you leave you wondering how they relate to the Java code. For now do trust they are logically equivalent. I will introduce the basics of the DEX compilation in this article but will need many other articles to cover the bulk of the compilation.
 
-### Plain DEX
+## Plain DEX
 This renderer tries to present instructions as close as possible to what is defined in the [Summary of bytecode set](https://source.android.com/devices/tech/dalvik/dalvik-bytecode.html). The goal here was to present an unmodified bytecode to help with debugging. The only exception is the set of instructions with payloads. The payload is appended the end of the bytecode section in a method and makes sense only for the instruction which uses it. This renderer copies the respective payload section and presents it alongside the instruction that uses it.
 
 Try/Catch blocks are also overlayed. In a DEX file try blocks are stored in a different data structure to not interfere with the main code path. This renderer shows the sections of bytecode that are covered by each try block.
@@ -101,7 +101,7 @@ All metadata is shown before .CODE, including the method’s name, return type, 
 
 The bytecode itself comes next. There are two columns, the instruction offset and the instruction itself. You can see some code refers to the offset directly like the .CATCH ALL blocks while other instructions use relative addressing like in goto -8. You can also see references to methods and fields by index in meth@12229 and field@4169 respectively. Resolving those references requires traversing multiple tables in the DEX file. That’s basically what the Enhanced DEX renderer does.
 
-### Enhanced DEX
+## Enhanced DEX
 This renderer tries to present the DEX instructions is a more human readable format. The first thing it does is to resolve all pointers into values. Instead of meth@12229 you will actually see the method name it points to. Same goes for all other pointers like strings and fields. Jumps are also resolved into the instructions they point to and labels are used to show the destination. Because of that the offset column is not needed in this renderer.
 
 Another big difference is how registers are displayed. If you notice in the header of the Plain DEX example you will see .REGISTERS 5. In the code itself that translates to registers from v0 to v4 being available. You have to parse the method signature to understand one of these registers is actually being used for the single argument passed into this method. In fact the hidden argument ‘this’ is passed as an argument as well. But which registers are used for the arguments? The Enhanced DEX renderer disambiguates that for you and displays arguments as ‘aX’ and local variables as ‘vX’. It also resolves references to the hidden this argument to ‘this’.
@@ -142,7 +142,7 @@ public boolean offer (java.lang.Object a0) {
 }
 ```
 
-### Basics of DEX compilation
+## Basics of DEX compilation
 In this article I will discuss initialization and the fundamental control flow statements. I will use the simple Example class below to explain what happens during the compilation.
 
 ```
@@ -189,7 +189,7 @@ public class Example {
 }
 ```
 
-### Initialization
+## Initialization
 There is a surprising amount of complexity around the initialization of classes and fields. The code above shows the majority of the cases.
 
 ![image](https://user-images.githubusercontent.com/12032735/200419979-952eda23-98b6-4b3d-81a8-01f3544e8d91.png)
@@ -217,7 +217,7 @@ public constructor void <init> (boolean a0) {
 }
 ```
 
-### Control Flow Statements
+## Control Flow Statements
 Let’s start by looking at the do statement. I want to call your attention for the fact the registers in DEX are not typed. You can see ‘v1’ is first assigned the ‘out’ PrintStream then later assiged to 10. This is perfectly valid in DEX. Registers don’t necessarily have to have a direct correlation with variables in a Java program.
 
 ```
@@ -291,7 +291,7 @@ private void testIf () {
 }
 ```
 
-### Android reverse engineering tools
+## Android reverse engineering tools
 
 Links to the tools introduced in this article :
 - [DexMac](https://github.com/mariokmk/DexMac) - Cocoa App
