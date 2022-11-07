@@ -34,7 +34,7 @@ Dedex is a simple command line tool. By default it lists all classes in the prov
 There are currently two ways to render the bytecode of a method, DEX and Plain DEX. They are both what I call a 1:1 renderer, meaning there is no aggregation of instructions. A single DEX instruction will be shown as a single line by both renderers.
 
 So what’s the difference between the two renderers? I will use the following method from java.util.concurrent.ArrayBlockingQueue to illustrate the output from both renderers:
-`
+```
 public boolean offer(E e) {
         checkNotNull(e);
         final ReentrantLock lock = this.lock;
@@ -50,7 +50,7 @@ public boolean offer(E e) {
             lock.unlock();
         }
     }
-`
+```
 
 If you are unfamiliar with the DEX instructions the examples below you leave you wondering how they relate to the Java code. For now do trust they are logically equivalent. I will introduce the basics of the DEX compilation in this article but will need many other articles to cover the bulk of the compilation.
 
@@ -105,7 +105,7 @@ Another big difference is how registers are displayed. If you notice in the head
 The method signature is presented in a Java-like format, including annotations. Another Java-like change is for indexing instructions like aput v0, v1, v2 which are displayed as v1[v2] = v0.
 
 The outcome is dramatically more readable although it is still DEX. Here is the same method, now using the Enhanced DEX renderer. Even if you are unfamiliar with DEX instructions you can probably follow the logic in this method now:
-`
+```
 @dalvik.annotation.Signature(value=["(TE;)Z"])
 public boolean offer (java.lang.Object a0) {
 	java.util.concurrent.ArrayBlockingQueue.checkNotNull()
@@ -136,12 +136,12 @@ public boolean offer (java.lang.Object a0) {
 	v0.unlock()
 	throw v1
 }
-`
+```
 
 ### Basics of DEX compilation
 In this article I will discuss initialization and the fundamental control flow statements. I will use the simple Example class below to explain what happens during the compilation.
 
-`
+```
 public class Example {
 
     public static final String LOG_TAG = "Example";
@@ -183,7 +183,7 @@ public class Example {
       }
     }
 }
-`
+```
 
 ### Initialization
 There is a surprising amount of complexity around the initialization of classes and fields. The code above shows the majority of the cases.
@@ -193,17 +193,15 @@ There is a surprising amount of complexity around the initialization of classes 
 First, by selecting the Example class in [DexMac](https://github.com/mariokmk/DexMac) you see the static final field has the value assigned to it but neither cCount nor mValue do. What happened here? Without going into much details static final fields are initialized differently. Their values are kept in a separate table to allow for optimizations, i.e. other classes can refer directly to them.
 
 Values assigned to a static field are moved into a static block. This class didn’t define one so the compiler generates one for the class. The static block is referred to as <cinit>. This is what the assignment looks like in DEX:
-
-`
+```
 static constructor void <clinit> () {
 	v0 = #1
 	Example.cCount = v0
 	return-void
 }
-`
+```
 The logic to initialize instance fields is moved directly into the constructor. Since a constructor already existed the field initialization is injected after the call to the main constructor:
-
-`
+```
 public constructor void <init> (boolean a0) {
 	this.<init>()
 	v0 = #123
@@ -211,12 +209,12 @@ public constructor void <init> (boolean a0) {
 	this.mLog = a0
 	return-void
 }
-`
+```
 
 ### Control Flow Statements
 Let’s start by looking at the do statement. I want to call your attention for the fact the registers in DEX are not typed. You can see ‘v1’ is first assigned the ‘out’ PrintStream then later assiged to 10. This is perfectly valid in DEX. Registers don’t necessarily have to have a direct correlation with variables in a Java program.
 
-`
+```
 private void testDo () {
 	v0 = #0
 
@@ -228,13 +226,12 @@ private void testDo () {
 	if (v0 < v1) :if_0
 	return-void
 }
-`
+```
+
 Just like in the Java code a variable is initialized to 0 before the loop. The following 2 lines are the print statement. At this level the first thing to do is to retrieve the PrintStream from java.lang.System and assign it to a register. Once a register is holding the reference to the target class or object methods can be invoked, in this case println. The next two lines set the values for the expression in the while statement. The while statement is a simple conditional jump back to the top of the loop.
 
 Let’s look at the while loop next since it’s a very similar construct.
-
-`
-private void testWhile () {
+```private void testWhile () {
 	v0 = #0
 
 	:goto_0
@@ -249,12 +246,12 @@ private void testWhile () {
 	:if_0
 	return-void
 }
-`
+```
+
 Matching the logic in the Java program the expression evaluation is now at the top of the loop and the conditional jump (if instruction) is used to break the loop. The loop is closed with the unconditional jump using the goto instruction.
 
 The for loop looks very similar to a while. In fact it is a bit hard to distinguish between the two by just looking at the DEX instructions.
-
-`
+```
 private void testFor () {
 	v0 = #0
 
@@ -269,10 +266,11 @@ private void testFor () {
 	:if_0
 	return-void
 }
-`
+```
+
 Finally we can look at the if statement. It should feel a little familiar at this point. You can see there will be no jump if the condition in the statement is true.
 
-`
+```
 private void testIf () {
 	v0 = this.mValue
 	v1 = #10
@@ -284,8 +282,7 @@ private void testIf () {
 	:if_0
 	return-void
 }
-
-`
+```
 
 ### Android reverse engineering tools
 
