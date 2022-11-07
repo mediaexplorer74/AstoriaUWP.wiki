@@ -4,11 +4,11 @@ I started (forked) Astoria for Universal Windows Platform when great reseacher a
 "directed" me on [AstoriaUWP](https://github.com/Ticomware/AstoriaUWP) by Ticomware.
 
 
-An APK interpreter for the Universal Windows Platform. This program attempts to interpret an Android .APK file and runs it inside a UWP wrapper.
+I explored that AstoriaUWP is an APK interpreter for the Universal Windows Platform. 
+This program attempts to interpret an Android .APK file and runs it inside a UWP wrapper.
+As of August 9th, 2017 this project has not been actively maintained. I still slowly RnD that finding but have no any skills/human resources... So, that's long story as/in short word. 
 
-As of August 9th, 2017 this project has not been actively maintained. Forks are still encouraged!
-
-Note: This project was created as a proof-of-concept over a short amount of time. The code may not be perfect. 
+The original project was created as a proof-of-concept over a short amount of time. The code may not be perfect (and my improvements too).
 It exists for demonstration and educational purposes. Feel free to fork this project!
 
 This project uses code from the following projects:
