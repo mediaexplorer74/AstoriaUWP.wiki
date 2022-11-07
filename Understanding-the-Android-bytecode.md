@@ -231,7 +231,8 @@ private void testDo () {
 Just like in the Java code a variable is initialized to 0 before the loop. The following 2 lines are the print statement. At this level the first thing to do is to retrieve the PrintStream from java.lang.System and assign it to a register. Once a register is holding the reference to the target class or object methods can be invoked, in this case println. The next two lines set the values for the expression in the while statement. The while statement is a simple conditional jump back to the top of the loop.
 
 Let’s look at the while loop next since it’s a very similar construct.
-```private void testWhile () {
+```
+private void testWhile () {
 	v0 = #0
 
 	:goto_0
