@@ -19,6 +19,10 @@ https://github.com/tbaron/androidxmldotnet androidxml ported to .net by TBaron
 
 https://github.com/mariokmk/dex.net Dex .net lib by mariokmk
 
+### Where the original Project Astoria lived? 
+
+There: https://3rdpartysource.microsoft.com/
+(fill "filter by product" astoria , then press enter )
 
 ## Design
 
