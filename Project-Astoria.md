@@ -19,17 +19,21 @@ This project uses code from the following projects:
 
 
 ## Design
-![LockScreenLogo scale-200](https://user-images.githubusercontent.com/12032735/200348524-99831af7-3397-4574-b64e-a4d56e591d5c.png)
+
+None.
 
 
 ## Tech project
 
 IDE used: Visual Studio 2022 Preview 7.14
+
 Windows SDK / Min. os. build: 15063
+
 
 ## Dev
 
 Stopped. Dalvik research needed.
+
 
 ## Test / Intro
 
