@@ -1,6 +1,6 @@
 ## RnD
 
-I started (forked) Astoria for Universal Windows Platform when great reseacher and developer [Empyreal96](https://github.com/Empyreal96) 
+I started (forked) "Astoria for Universal Windows Platform" (Project Astoria codename) when great researcher and developer [Empyreal96](https://github.com/Empyreal96) 
 "directed" me on [AstoriaUWP](https://github.com/Ticomware/AstoriaUWP) by Ticomware.
 
 
